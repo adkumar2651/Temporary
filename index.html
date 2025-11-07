@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redmi Universe</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Space Background with Stars Animation */
+    body {
+      background: radial-gradient(circle at top, #0b0033, #020024, #000010);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 1; }
+    }
+
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent url("https://www.transparenttextures.com/patterns/stardust.png") repeat;
+      z-index: -1;
+      animation: twinkle 3s infinite ease-in-out alternate;
+      opacity: 0.6;
+    }
+
+    /* Navbar */
+    .navbar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    /* Logo */
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: yellow;
+      text-shadow: 0 0 10px yellow, 0 0 20px yellow, 0 0 30px orange;
+      cursor: pointer;
+      animation: glow-yellow 2s infinite alternate;
+    }
+
+    @keyframes glow-yellow {
+      0% { text-shadow: 0 0 5px yellow, 0 0 10px yellow, 0 0 15px orange; }
+      50% { text-shadow: 0 0 15px yellow, 0 0 25px yellow, 0 0 40px orange; }
+      100% { text-shadow: 0 0 5px yellow, 0 0 10px yellow, 0 0 15px orange; }
+    }
+
+    /* Blue Glow Class */
+    .glow-blue {
+      color: #00ffff;
+      text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #0077ff;
+      animation: glow-blue 2s infinite alternate;
+    }
+
+    @keyframes glow-blue {
+      0% { text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 15px #0077ff; }
+      50% { text-shadow: 0 0 15px #00ffff, 0 0 25px #00ffff, 0 0 40px #0077ff; }
+      100% { text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 15px #0077ff; }
+    }
+
+    .navlink {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .navlink a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .navlink a:hover {
+      color: cyan;
+      text-shadow: 0 0 8px cyan;
+    }
+
+    /* Apply glow to nav links */
+    .navlink a {
+      color: #00ffff;
+      text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #0077ff;
+      animation: glow-blue 2s infinite alternate;
+    }
+
+    /* Redmi Section */
+    .con {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .fdiv {
+      flex: 1 1 300px;
+      text-align: center;
+    }
+
+    .fdiv img {
+      width: 90%;
+      max-width: 400px;
+      border-radius: 20px;
+      transition: transform 0.4s, box-shadow 0.4s;
+      box-shadow: 0 0 25px cyan;
+    }
+
+    .fdiv img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 35px cyan;
+    }
+
+    .sdiv {
+      flex: 1 1 400px;
+      padding: 30px;
+      color: #fff;
+    }
+
+    .sdiv h1 {
+      margin-bottom: 15px;
+    }
+
+    .sdiv p {
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    /* About Section */
+    .about-section {
+      background: radial-gradient(circle at top, #020024, #090979, #00d4ff);
+      color: white;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 20px;
+      position: relative;
+    }
+
+    .about-section::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: transparent url("https://www.transparenttextures.com/patterns/stardust.png") repeat;
+      opacity: 0.5;
+      animation: twinkle 3s infinite;
+    }
+
+    .about-left {
+      flex: 1 1 400px;
+      padding: 20px;
+      z-index: 2;
+    }
+
+    .about-left h2 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .about-left p {
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .about-right {
+      flex: 1 1 300px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .about-right img {
+      width: 90%;
+      max-width: 350px;
+      border-radius: 50%;
+      box-shadow: 0 0 25px cyan;
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    .about-right img:hover {
+      transform: scale(1.07);
+      box-shadow: 0 0 35px cyan;
+    }
+
+    /* Services Section */
+    .services {
+      background: radial-gradient(circle at top, #0b0033, #020024, #003366);
+      padding: 80px 20px;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    .services::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: transparent url("https://www.transparenttextures.com/patterns/stardust.png") repeat;
+      opacity: 0.5;
+      animation: twinkle 3s infinite;
+    }
+
+    .services h1 {
+      font-size: 3rem;
+      margin-bottom: 50px;
+    }
+
+    .service-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .service-box {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      width: 300px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .service-box:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 25px cyan;
+    }
+
+    .service-box h2 {
+      color: cyan;
+      margin-bottom: 10px;
+    }
+
+    .service-box p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #e0e0e0;
+    }
+
+    /* Contact Section */
+    .contact {
+      background: radial-gradient(circle at top, #001133, #002266, #003366);
+      padding: 80px 20px;
+      color: white;
+      text-align: center;
+      position: relative;
+    }
+
+    .contact::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: transparent url("https://www.transparenttextures.com/patterns/stardust.png") repeat;
+      opacity: 0.4;
+      animation: twinkle 3s infinite;
+    }
+
+    .contact h2 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+    }
+
+    .contact a {
+      display: block;
+      color: #00ffff;
+      font-size: 18px;
+      margin: 10px 0;
+      text-decoration: none;
+      transition: 0.3s;
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact a:hover {
+      text-shadow: 0 0 8px cyan;
+    }
+
+    /* Sign In / Login Forms */
+    .form-section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #000022, #001144, #002266);
+      padding: 60px 20px;
+      position: relative;
+    }
+
+    .form-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: transparent url("https://www.transparenttextures.com/patterns/stardust.png") repeat;
+      opacity: 0.5;
+      animation: twinkle 3s infinite;
+    }
+
+    .form-box {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 40px;
+      width: 320px;
+      margin: 20px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+      z-index: 2;
+    }
+
+    .form-box:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px cyan;
+    }
+
+    .form-box h2 {
+      margin-bottom: 20px;
+    }
+
+    .form-box label {
+      display: block;
+      text-align: left;
+      margin: 10px 0 5px;
+      color: #eee;
+    }
+
+    .form-box input {
+      width: 100%;
+      padding: 8px;
+      border: none;
+      border-radius: 6px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+
+    .form-box button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background-color: cyan;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .form-box button:hover {
+      background-color: #00ffff;
+      box-shadow: 0 0 15px cyan;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+      }
+      .navlink {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">AK</div>
+    <ul class="navlink">
+      <li><a href="#" class="glow-blue">Home</a></li>
+      <li><a href="#contact" class="glow-blue">Contact Us</a></li>
+      <li><a href="#about" class="glow-blue">About Us</a></li>
+      <li><a href="#services" class="glow-blue">Services</a></li>
+      <li><a href="#signin" class="glow-blue">Sign In</a></li>
+      <li><a href="#login" class="glow-blue">Log In</a></li>
+    </ul>
+  </nav>
+
+  <!-- Redmi Section -->
+  <div class="con">
+    <div class="fdiv">
+      <img src="ChatGPT Image Nov 6, 2025, 08_05_04 PM.png" alt="Redmi Phone">
+    </div>
+    <div class="sdiv">
+      <h1 class="glow-blue">FIRST REDMI PHONE</h1>
+      <p>
+        The Xiaomi Mi 1 holds a significant place in smartphone history as the device that launched one of today's largest tech giants. Announced on August 16, 2011, and released in China on October 1 of that same year, it was revolutionary not for its technology alone, but for its disruptive business model. Xiaomi priced this high-spec phone, featuring a powerful dual-core 1.5 GHz Snapdragon S3 processor and an 8MP camera, at just ¥1999—significantly undercutting rivals like Apple and Samsung. This aggressive strategy, combined with the pre-installed and highly customizable MIUI software (based on Android Gingerbread), created a perfect storm of demand. The launch was an instant sensation, with over 300,000 pre-orders and initial stock selling out in mere minutes online. The success of the Mi 1 validated Xiaomi's philosophy of offering premium quality at an "honest price," setting the stage for its rapid expansion and current status as a global technology leader.
+      </p>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <section class="about-section" id="about">
+    <div class="about-left">
+      <h2 class="glow-blue">About Aditya Kumar</h2>
+      <p>
+        Hi, I’m <b>Aditya Kumar</b><p>a passionate learner, dreamer, and explorer of technology. I love discovering how things work, designing creative ideas, and turning imagination into innovation. The stars remind me that every dream, no matter how far, is within reach with determination and courage. My journey is guided by curiosity and the spark to make a difference in the digital universe.  
+      </p>
+    </div>
+    <div class="about-right">
+      <img src="WhatsApp Image 2025-11-06 at 2.26.29 PM.jpeg" alt="Aditya Kumar">
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services" id="services">
+    <h1 class="glow-blue">My Services</h1>
+    <div class="service-container">
+      <div class="service-box">
+        <h2>🌐 Web Design</h2>
+        <p>Modern, responsive, and creative websites that bring ideas to life.</p>
+      </div>
+      <div class="service-box">
+        <h2>📱 App Development</h2>
+        <p>Custom mobile applications with seamless user experience and design.</p>
+      </div>
+      <div class="service-box">
+        <h2>🧠 Tech Support</h2>
+        <p>Fast, reliable tech help, from setup to troubleshooting.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <h2 class="glow-blue">Contact Us</h2>
+    <a href="https://www.mi.com/in/">📞 Redmi Official Website</a>
+    <a href="https://www.instagram.com/xiaomi.global/">📷 Instagram: @xiaomi.global</a>
+  </section>
+
+  <!-- Sign In Section -->
+  <section class="form-section" id="signin">
+    <div class="form-box">
+      <h2 class="glow-blue">Sign In</h2>
+      <form>
+        <label>First Name</label>
+        <input type="text" placeholder="John" required>
+        <label>Last Name</label>
+        <input type="text" placeholder="Doe" required>
+        <label>Email</label>
+        <input type="email" placeholder="example@gmail.com" required>
+        <label>Password</label>
+        <input type="password" placeholder="••••••" required>
+        <label>Date</label>
+        <input type="date" required>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Log In Section -->
+  <section class="form-section" id="login">
+    <div class="form-box">
+      <h2 class="glow-blue">Log In</h2>
+      <form>
+        <label>Username</label>
+        <input type="text" placeholder="Aditya" required>
+        <label>Email</label>
+        <input type="email" placeholder="example@gmail.com" required>
+        <label>Password</label>
+        <input type="password" placeholder="••••••" required>
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  </section>
+
+</body>
+</html>
